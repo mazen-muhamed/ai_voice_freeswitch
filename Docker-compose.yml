@@ -1,0 +1,25 @@
+services:
+  freeswitch:
+    build:
+      context: .
+      secrets:
+        - sw_token
+    container_name: freeswitch_app
+    volumes:
+      - local_extensions:/usr/local/freeswitch/conf/local_extensions
+    ports:
+      - "5060:5060/udp"
+      - "5060:5060/tcp"
+    restart: unless-stopped
+
+secrets:
+  sw_token:
+    file: ./sw_token.txt
+
+volumes:
+  local_extensions:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./local_extensions
+      o: bind
